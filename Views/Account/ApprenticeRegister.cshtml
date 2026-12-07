@@ -1,0 +1,83 @@
+@model ApprenticeshipManagement.ViewModels.StudentRegModel
+@{
+    ViewData["Title"] = "Apprenticeship Registration";
+}
+
+<div class="login-wrap">
+    <div class="form-box form-box-blue">
+        <div class="form-head text-center mb-4">
+            <img src="/images/drdo-logo.png" alt="DRDO Logo" class="logo-big">
+            <span class="badge bg-primary mb-2">Apprenticeship</span>
+            <h2 class="form-title">Create Apprenticeship Account</h2>
+            <p class="text-muted">Fill in the details to register</p>
+        </div>
+
+        <form asp-action="ApprenticeRegister" method="post" novalidate>
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="FullName" class="form-label">Full Name</label>
+                    <input asp-for="FullName" class="form-control" placeholder="Full Name" />
+                    <span asp-validation-for="FullName" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Email" class="form-label">Email Address</label>
+                    <input asp-for="Email" class="form-control" placeholder="Email Address" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="EmployeeId" class="form-label">Apprenticeship ID</label>
+                    <input asp-for="EmployeeId" class="form-control" placeholder="e.g. APP-2026-001" />
+                    <span asp-validation-for="EmployeeId" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="MobileNumber" class="form-label">Phone Number</label>
+                    <input asp-for="MobileNumber" class="form-control" placeholder="+91 98765 43210" />
+                    <span asp-validation-for="MobileNumber" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Department" class="form-label">Department</label>
+                <input asp-for="Department" class="form-control" placeholder="e.g. Electronics" />
+                <span asp-validation-for="Department" class="text-danger"></span>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Password" class="form-label">Password</label>
+                    <input asp-for="Password" class="form-control" type="password" />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="ConfirmPassword" class="form-label">Confirm Password</label>
+                    <input asp-for="ConfirmPassword" class="form-control" type="password" />
+                    <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 mt-3">
+                <i class="bi bi-person-plus"></i> Register
+            </button>
+        </form>
+
+        <p class="text-center mt-4 mb-0">
+            Already have an account? 
+            <a asp-action="ApprenticeLogin" class="text-primary fw-bold">Login here</a>
+        </p>
+        <p class="text-center mt-2 mb-0 small">
+            <a asp-controller="Home" asp-action="Index" class="text-muted">Back to Home</a>
+        </p>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
